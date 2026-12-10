@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plasma Conduit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/plasma-conduit-emblem.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="game-wrapper">
+    <section class="game-stage" aria-label="Plasma Conduit Game">
+      <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+      <!-- Top Game HUD -->
+      <header class="hud" id="gameHud" aria-live="polite">
+        <div class="hud-group">
+          <div class="hud-pill hud-level">
+            <span class="hud-label">LEVEL</span>
+            <span class="hud-value" id="hudLevel">01</span>
+          </div>
+          <div class="hud-pill hud-score">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="hudScore">0000</span>
+          </div>
+          <div class="hud-pill hud-carried" id="hudCarriedPill">
+            <span class="hud-label">CARRIED</span>
+            <span class="hud-value status-none" id="hudCarried">NONE</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-status-group">
+          <div class="hud-pill hud-terminal-pos">
+            <span class="hud-label">+ TERM</span>
+            <span class="hud-value status-idle" id="hudPosTerminal">EMPTY</span>
+          </div>
+          <div class="hud-pill hud-terminal-neg">
+            <span class="hud-label">- TERM</span>
+            <span class="hud-value status-idle" id="hudNegTerminal">EMPTY</span>
+          </div>
+          <div class="hud-pill hud-bridge">
+            <span class="hud-label">BRIDGE</span>
+            <span class="hud-value status-offline" id="hudBridge">OFFLINE</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Bottom Subtle Controls Bar -->
+      <div class="hud-bottom-controls" id="hudControlsBar">
+        <span><span class="key-badge">WASD</span> / <span class="key-badge">ARROWS</span> Move</span>
+        <span><span class="key-badge">SPACE</span> Jump</span>
+        <span><span class="key-badge">E</span> Pick Up / Place</span>
+        <span><span class="key-badge">R</span> Restart</span>
+      </div>
+
+      <!-- Start Screen Overlay -->
+      <div class="overlay-screen start-screen" id="startScreen" role="dialog" aria-labelledby="gameTitle">
+        <div class="overlay-card">
+          <div class="title-emblem" aria-hidden="true">
+            <span class="emblem-core"></span>
+            <span class="emblem-ring"></span>
+          </div>
+
+          <p class="game-kicker">ARCANE ENERGY PUZZLE</p>
+          <h1 class="game-title" id="gameTitle">PLASMA CONDUIT</h1>
+          <p class="game-subtitle">
+            Match positive <span class="text-cyan">(+)</span> and negative <span class="text-magenta">(-)</span> energy blocks to power the plasma bridge and unlock the portal.
+          </p>
+
+          <button type="button" class="primary-button" id="startButton">
+            <span>Start Game</span>
+          </button>
+
+          <div class="start-controls" aria-label="Controls">
+            <div class="control-item">
+              <span class="key-badge">WASD / ARROWS</span>
+              <span>Move</span>
+            </div>
+            <div class="control-item">
+              <span class="key-badge">SPACE</span>
+              <span>Jump</span>
+            </div>
+            <div class="control-item">
+              <span class="key-badge">E</span>
+              <span>Pick Up / Place</span>
+            </div>
+            <div class="control-item">
+              <span class="key-badge">R</span>
+              <span>Restart</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 1 Completed Overlay -->
+      <div class="overlay-screen complete-screen is-hidden" id="levelCompleteScreen" role="dialog" aria-labelledby="completeTitle">
+        <div class="overlay-card complete-card">
+          <p class="game-kicker" id="completeKicker">CONDUIT SYNCHRONIZED</p>
+          <h2 class="game-title complete-title" id="completeTitle">LEVEL 1 COMPLETED</h2>
+          <p class="game-subtitle" id="completeSubtitle">
+            Both polarity terminals harmonized and the plasma bridge carried you through the portal!
+          </p>
+
+          <div class="complete-stats">
+            <div class="stat-box">
+              <span class="stat-label">LEVEL SCORE</span>
+              <span class="stat-value" id="completeScore">0000</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">ENERGY BRIDGE</span>
+              <span class="stat-value stat-online">ONLINE</span>
+            </div>
+          </div>
+
+          <div class="complete-actions">
+            <button type="button" class="primary-button" id="nextLevelButton">
+              <span>Proceed to Level 2</span>
+            </button>
+            <button type="button" class="secondary-button" id="replayButton">
+              <span>Replay Level</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 2 Completed & Final Victory Overlay -->
+      <div class="overlay-screen victory-screen is-hidden" id="victoryScreen" role="dialog" aria-labelledby="victoryTitle">
+        <div class="overlay-card victory-card">
+          <div class="victory-crest" aria-hidden="true">★</div>
+          <p class="game-kicker">LEVEL 2 COMPLETED</p>
+          <h2 class="game-title victory-title" id="victoryTitle">FINAL VICTORY!</h2>
+          <p class="game-subtitle">
+            You dodged the voltage surges, synchronized every plasma conduit, and conquered the Astral Realm!
+          </p>
+
+          <div class="complete-stats">
+            <div class="stat-box">
+              <span class="stat-label">LEVEL 2 SCORE</span>
+              <span class="stat-value" id="victoryLevelScore">0000</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">TOTAL SCORE</span>
+              <span class="stat-value stat-online" id="victoryTotalScore">0000</span>
+            </div>
+          </div>
+
+          <div class="complete-actions">
+            <button type="button" class="primary-button" id="playAgainButton">
+              <span>Play Again (Level 1)</span>
+            </button>
+            <button type="button" class="secondary-button" id="replayLevel2Button">
+              <span>Replay Level 2</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/levels.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
