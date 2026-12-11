@@ -504,6 +504,8 @@ body {
 
   .overlay-card {
     padding: 16px 14px;
+    width: 94%;
+    max-width: 460px;
   }
 
   .title-emblem {
