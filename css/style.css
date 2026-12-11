@@ -520,3 +520,8 @@ body {
     padding-top: 10px;
   }
 }
+a:focus-visible {
+  outline: 3px solid var(--glow-cyan);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
