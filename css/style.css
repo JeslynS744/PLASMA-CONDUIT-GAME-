@@ -354,6 +354,7 @@ body {
   text-transform: uppercase;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  touch-action: manipulation;
 }
 
 .primary-button {
