@@ -11,13 +11,13 @@
 </head>
 <body>
   <main class="game-wrapper" aria-label="Plasma Conduit game area"></main>
-    <section class="game-stage" aria-label="Plasma Conduit Game">
+    <section class="game-stage" aria-label="Plasma Conduit Game" role="region"></section>
      <canvas id="gameCanvas" width="1280" height="720" role="img" aria-label="Plasma Conduit puzzle game">
           Your browser does not support HTML canvas.
      </canvas>
 
       <!-- Top Game HUD -->
-      <header class="hud" id="gameHud" aria-label="Game status information" aria-live="polite"></header>
+      <header class="hud" id="gameHud" aria-label="Game status information" aria-live="polite">
         <div class="hud-group">
           <div class="hud-pill hud-level">
             <span class="hud-label">LEVEL</span>
