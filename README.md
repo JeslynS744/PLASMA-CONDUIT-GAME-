@@ -139,3 +139,7 @@ vercel --prod
 ## License
 
 This project is created for educational and portfolio purposes.
+
+## Acknowledgements
+
+Thanks to the open-source community and web development resources that helped inspire and support this project.
