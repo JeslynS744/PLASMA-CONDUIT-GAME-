@@ -29,6 +29,18 @@ A colourful dark-purple 2D fantasy puzzle-platformer built entirely with **HTML5
 - **Vanilla JavaScript (ES6+)** (`js/levels.js`, `js/player.js`, `js/game.js`)
 - **HTML5 Canvas 2D API** (custom procedural rendering, particles, lighting effects, and game loop)
 
+## Browser Compatibility
+
+Plasma Conduit is designed to run in modern web browsers that support HTML5 Canvas and JavaScript ES6+.
+
+Recommended browsers:
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Safari
+
+For the best gameplay experience, use an updated desktop browser.
+
 ## Gameplay Instructions
 
 1. Click **Start Game** (or press `Enter` / `Space` on the Start Screen) to enter **Level 1**.
