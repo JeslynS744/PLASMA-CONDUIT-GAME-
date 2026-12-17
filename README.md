@@ -6,6 +6,16 @@ A colourful dark-purple 2D fantasy puzzle-platformer built entirely with **HTML5
 
 **Plasma Conduit** casts you as a glowing arcane plasma sprite navigating floating sanctums suspended in a cosmic twilight realm. To unlock each exit portal, you must explore floating platforms, collect opposite-polarity energy blocks (**Positive `+`** and **Negative `-`**), match them to their designated conduit terminals, dodge moving electrical voltage surges, and cross the activated yellow plasma bridge.
 
+## Project Goals
+
+The main goals of Plasma Conduit are:
+
+- Create an engaging 2D puzzle-platformer using web technologies.
+- Demonstrate interactive gameplay using JavaScript.
+- Explore HTML5 Canvas for custom game graphics and animations.
+- Implement collision detection, player movement, and puzzle mechanics.
+- Build a responsive and accessible browser-based gaming experience.
+
 ## Features
 
 - **Dark-Purple Fantasy World**: Multi-layered Canvas sky gradients, nebula blooms, twinkling stars, an orbital arcane moon, aurora ribbons, distant spires, and drifting mana fireflies.
