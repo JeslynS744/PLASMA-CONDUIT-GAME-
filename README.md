@@ -72,7 +72,7 @@ Because **Plasma Conduit** uses pure HTML5, CSS3, and client-side JavaScript wit
 
 1. Clone or download the repository:
    ```bash
-   git clone https://github.com/<your-username>/PLASMA_CONDUIT_GAME.git
+   git clone https://github.com/MIRUTHULASRI-24/PLASMA-CONDUIT-GAME-.git PLASMA_CONDUIT_GAME
    cd PLASMA_CONDUIT_GAME
    ```
 2. Run locally using either method:
