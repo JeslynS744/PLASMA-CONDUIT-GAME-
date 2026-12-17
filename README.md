@@ -135,3 +135,7 @@ vercel --prod
 - Optional synthesized Web Audio API sound effects and ambient cosmic soundtrack.
 - On-screen touch controls for mobile and tablet play.
 - Local high-score and best-time persistence via `localStorage`.
+
+## License
+
+This project is created for educational and portfolio purposes.
