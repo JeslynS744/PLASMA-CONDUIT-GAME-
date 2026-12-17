@@ -147,3 +147,7 @@ Thanks to the open-source community and web development resources that helped in
 ## Target Audience
 
 This game is suitable for casual gamers, puzzle lovers, and beginners interested in browser-based games.
+
+## Learning Outcomes
+
+This project demonstrates practical learning in JavaScript programming, game development, animation, collision detection, and responsive web design.
